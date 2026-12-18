@@ -15,7 +15,145 @@ except StreamlitSecretNotFoundError as error:
     if error.error_id != "no-secrets-found":
         raise
 
-st.set_page_config(page_title="Project Game Master", page_icon="🎲")
+st.set_page_config(
+    page_title="Project Game Master",
+    page_icon="🎲",
+    layout="wide",
+)
+
+st.html(
+    """
+    <style>
+    :root {
+        --game-cyan: #55e7ff;
+        --game-purple: #9b7cff;
+        --game-pink: #ff72c6;
+        --game-panel: rgba(23, 30, 64, 0.96);
+    }
+
+    .stApp {
+        background:
+            radial-gradient(circle at 12% 8%, rgba(85, 231, 255, 0.22), transparent 24rem),
+            radial-gradient(circle at 88% 16%, rgba(255, 114, 198, 0.20), transparent 28rem),
+            radial-gradient(circle at 72% 82%, rgba(155, 124, 255, 0.20), transparent 30rem),
+            linear-gradient(135deg, #050713 0%, #10153a 48%, #1a1238 100%);
+        color: #f7f8ff;
+    }
+
+    [data-testid="stHeader"] {
+        background: rgba(5, 7, 19, 0.72);
+        border-bottom: 1px solid rgba(85, 231, 255, 0.12);
+    }
+
+    [data-testid="stToolbar"] {
+        color: #ffffff;
+    }
+
+    .block-container {
+        max-width: 1120px;
+        padding-top: 2.25rem;
+        padding-bottom: 3rem;
+    }
+
+    h1 {
+        color: #ffffff;
+        text-shadow:
+            0 0 18px rgba(85, 231, 255, 0.45),
+            0 0 36px rgba(155, 124, 255, 0.22);
+        letter-spacing: 0.02em;
+    }
+
+    h2, h3 {
+        color: #dffcff;
+    }
+
+    .stTabs [role="tablist"] {
+        gap: 0.45rem;
+        padding: 0.35rem;
+        border: 1px solid rgba(85, 231, 255, 0.32);
+        border-radius: 14px;
+        background: rgba(18, 24, 55, 0.94);
+    }
+
+    .stTabs [role="tab"] {
+        color: #edf1ff;
+        border-radius: 10px;
+        padding: 0.55rem 1rem;
+    }
+
+    .stTabs [aria-selected="true"] {
+        color: #07101f;
+        background: linear-gradient(135deg, var(--game-cyan), var(--game-purple));
+        box-shadow: 0 0 18px rgba(85, 231, 255, 0.32);
+    }
+
+    [data-testid="stChatMessage"] {
+        border: 1px solid rgba(85, 231, 255, 0.38);
+        border-radius: 16px;
+        background: var(--game-panel);
+        box-shadow:
+            0 12px 32px rgba(2, 4, 18, 0.32),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    [data-testid="stChatMessage"] p,
+    [data-testid="stChatMessage"] li,
+    [data-testid="stChatMessage"] span {
+        color: #ffffff;
+        font-size: 1.02rem;
+        line-height: 1.55;
+    }
+
+    [data-testid="stChatInput"] {
+        border-radius: 14px;
+        background: rgba(28, 36, 78, 0.98);
+        border: 1px solid rgba(85, 231, 255, 0.48);
+        box-shadow: 0 10px 28px rgba(85, 231, 255, 0.12);
+    }
+
+    [data-testid="stTextInput"] input {
+        color: #ffffff;
+        background: rgba(28, 36, 78, 0.98);
+        border: 1px solid rgba(85, 231, 255, 0.48);
+        caret-color: #55e7ff;
+    }
+
+    [data-testid="stForm"] {
+        padding: 1rem;
+        border: 1px solid rgba(85, 231, 255, 0.32);
+        border-radius: 16px;
+        background: rgba(18, 24, 55, 0.94);
+    }
+
+    .stButton button,
+    .stFormSubmitButton button {
+        border: 1px solid rgba(85, 231, 255, 0.38);
+        border-radius: 10px;
+        color: #08101f;
+        background: linear-gradient(135deg, var(--game-cyan), #7fa5ff);
+        box-shadow: 0 8px 22px rgba(85, 231, 255, 0.16);
+        font-weight: 700;
+    }
+
+    .stButton button:hover,
+    .stFormSubmitButton button:hover {
+        border-color: #ffffff;
+        background: linear-gradient(135deg, #72edff, var(--game-pink));
+        box-shadow: 0 10px 26px rgba(255, 114, 198, 0.22);
+    }
+
+    [data-testid="stSelectbox"] > div,
+    [data-testid="stTextInput"] > div {
+        border-radius: 10px;
+    }
+
+    [data-testid="stAlert"] {
+        border-radius: 12px;
+        background: rgba(10, 14, 35, 0.88);
+    }
+    </style>
+    """
+)
 
 st.title("Project Game Master")
 st.write(
@@ -171,6 +309,29 @@ with about_tab:
         "AI narration is imaginative and is not authoritative real-world advice."
     )
 
+    st.subheader("Choose an adventure")
+    st.write(
+        "Start a new session in Play, then send a message like "
+        "\"Start The Clockwork Orchard\" to begin one of these original scenarios. "
+        "You can also ask for a generated fantasy, mystery, or science-fiction mission."
+    )
+    st.markdown(
+        "**Fantasy**\n"
+        "- The Clockwork Orchard\n"
+        "- The Moonbridge of Ash\n"
+        "- The Glass Mountain Map\n"
+        "- The Lanterns of Mossfen\n\n"
+        "**Mystery**\n"
+        "- The Dark at Greywake\n"
+        "- The Unsent Festival Invitation\n"
+        "- The Blue Door on Marlin Row\n"
+        "- The Clockmaker's Missing Minute\n\n"
+        "**Science fiction**\n"
+        "- The Garden on Vesta\n"
+        "- The Silent Deck\n"
+        "- The Singing Signal"
+    )
+
     st.subheader("About your saved data")
     st.info(
         "Your sessions, messages, and generated adventures are saved in a local "
@@ -185,5 +346,5 @@ with about_tab:
     )
     st.markdown(
         "- `docs/game_rules.md`: Starting Supplies, Taking an Action, Working Together\n"
-        "- `docs/sample_scenarios.md`: The Dark at Greywake, Lighthouse Clue, Starting Choice"
+        "- `docs/sample_scenarios.md`: 11 original scenarios with premises, clues, and opening choices"
     )
